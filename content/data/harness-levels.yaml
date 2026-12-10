@@ -38,12 +38,12 @@ tracks:
         costs: Each engineer runs the team's process from memory, and two engineers run it two ways.
       - id: gates
         label: Gates
-        adds: No duplicate work, and no release against a stale spec.
-        costs: A few hard stops. Keep them for mistakes that are expensive and easy to miss.
+        adds: No duplicate work, and a visible warning when the spec and the build drift apart.
+        costs: Warnings to read. Keep hard stops for mistakes that are expensive and easy to miss.
       - id: workflows
         label: Workflows
-        adds: The team's own process runs the same way for every engineer, in every client.
-        costs: An adapter per client, and steps the engineers have to understand.
+        adds: The team's process runs the same way for everyone. Syncing and deploy steps run beside the engineer.
+        costs: An adapter per client. Steps that act on the engineer's work have to be predictable.
       - id: model-gaps
         label: Model gaps
         adds: Weaker clients behave like the best one, such as writing lessons to the wiki.
