@@ -59,3 +59,81 @@ override-loop
 That gives each layer different rules for changing itself. Knowledge can update itself freely, since a wrong page is cheap to spot and fix. Logic that rewrites itself is harder to predict, and predictability is the thing engineers need from it, so a change to a gate or a workflow step should arrive with the overrides that justify it.
 
 The question I haven't answered for my own outer harness is which piece I would delete when the next model ships.
+
+<!--
+CLAUDE REVIEW NOTES - 2026-12-10
+For the owner's review on 2026-12-11. Suggestions only; the article above has not
+been rewritten. These are editorial recommendations, not additional owner claims.
+
+Priority corrections:
+
+1. Clarify the two axes. "Knowledge and logic" is too broad for the intended
+   distinction. Prefer "context and workflows / skills": context is facts,
+   decisions and reusable lessons; skills prescribe repeatable task steps.
+   Suggested opening direction: rich context, workflows where sequencing matters,
+   and workflows that keep the context current. Complex platform development tasks
+   are a reason for more structure, not evidence that all structure is bad.
+
+2. Replace "With none, each engineer runs the team's process from memory."
+   Less prescribed workflow means the model reasons from the available team
+   context and chooses the steps it thinks are right. It does not imply a human
+   must remember and manually run the process. Suggested wording:
+   "Without a prescribed workflow, the model chooses the steps from the team
+   context it has. The route can vary even when the desired outcome is the same."
+
+3. Bound "two people adding entries never conflict." Separate files reduce
+   conflicts between independent topics; two people editing the same card can
+   still conflict. Suggested wording: "One topic per file lets independent
+   additions land separately, though shared-card edits still need reconciliation."
+
+4. Replace portability "for free" with "with little format-specific work."
+   Markdown is portable, but loading, retrieval, permissions and client hooks
+   still need integration. Shared text does not guarantee identical behavior.
+
+5. Replace "Knowledge can update itself freely" and "cheap to spot and fix."
+   Wrong context can silently influence later work. Suggested direction:
+   "Knowledge can refresh automatically within an agreed scope, after checking
+   its source. Publication and destructive changes retain their required approvals."
+   Separate automated sync and generated indexes from deciding which new facts
+   are true. Likewise, automatic learning by Claude versus other clients is an
+   observation about the configured setup, not an inherent model guarantee.
+
+6. Qualify gates and overrides. A file existing is a cheap structural check,
+   not proof that its contents satisfy the requirement. Name the evidence check
+   too. An engineer's route override must not bypass security, publication or
+   ownership approvals. Recurring overrides are evidence for a workflow change,
+   but the candidate still needs a baseline comparison.
+
+Source cross-check, performed 2026-12-10:
+
+- Vercel's source supports 53% baseline/default skill, 56% non-invocation and
+  100% with the compressed 8 KB index. It also reports 79% for a skill with
+  explicit invocation instructions. Include that comparison or clarify that
+  53% describes default invocation, not the best skill configuration. The source
+  says context and action-specific skills complement one another. Keep the
+  result scoped to its Next.js evaluation, not every model's training data.
+  https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals
+- OpenAI supports roughly 100 lines, table-of-contents use, CI/linters and
+  doc-gardening fix-up PRs. These are described practices, not a universal benefit.
+  https://openai.com/index/harness-engineering/
+- Anthropic supports the quoted assumptions becoming stale as models improve.
+  It also describes removing one component at a time to test what is load-bearing.
+  https://www.anthropic.com/research/harness-design-long-running-apps
+- Freehand supports the approximately 200-word prompt, bash tool, frontier
+  gains of 2.5-7.6 points and lower-tier deficits of 5.1-6.7 points. Preserve
+  Terminal-Bench 4 and mean-of-five-rounds scope. Do not treat model tier labels
+  as proof that our own team's hooks help; test the actual model/task combination.
+  https://microsoft.github.io/FreeHand/
+- Fowler supports the outer-harness definition and computational versus
+  inferential checks. Keep those attributed distinctions.
+  https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html
+
+When applying the edits, reconcile content/data/harness-levels.yaml as well:
+its "logic" track repeats the memory claim, "No duplicate work" and the
+conflict-free-card claim. Align visible labels and costs with the revised prose;
+preserve identifiers until their renderer references have been checked.
+Review the override-loop figure/caption for the same authorization boundary.
+Re-render and verify the article after any diagram/data change. Preserve the
+owner's voice, citations, qualifiers and actual numbers; invent no team results.
+END CLAUDE REVIEW NOTES
+-->
