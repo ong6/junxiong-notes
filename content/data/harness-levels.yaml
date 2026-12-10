@@ -1,0 +1,54 @@
+# Data for the stepped-slider fence in team-outer-harness.md. Every adds/costs line restates the article.
+label: Turn each layer up a notch
+markLabel: sweet spot
+tracks:
+  - id: knowledge
+    label: Knowledge
+    mark: past-work
+    defaultStep: index
+    steps:
+      - id: none
+        label: None
+        adds: Nothing to maintain.
+        costs: The agent guesses, and each engineer fills the gaps from memory in every session.
+      - id: index
+        label: Index
+        adds: The agent always sees the map. A docs index in AGENTS.md scored 100% where a skill scored 53%.
+        costs: Context in every session, so keep it a short map.
+      - id: cards
+        label: Cards
+        adds: Debugging starts from a teammate's earlier fix.
+        costs: Pages to keep current. One topic per file keeps a whole team from conflicting.
+      - id: past-work
+        label: Past work
+        adds: A v2 starts from what v1 was and what broke, and anyone can resume on any machine.
+        costs: More to search, and old records describe a system that has moved.
+      - id: self-updating
+        label: Self-updating
+        adds: Pages stay current without anyone editing them by hand.
+        costs: A wrong page nobody notices, so linters and checks come with it.
+  - id: logic
+    label: Outer harness logic
+    mark: workflows
+    defaultStep: workflows
+    steps:
+      - id: none
+        label: None
+        adds: Nothing to learn.
+        costs: Each engineer runs the team's process from memory, and two engineers run it two ways.
+      - id: gates
+        label: Gates
+        adds: No duplicate work, and no release against a stale spec.
+        costs: A few hard stops. Keep them for mistakes that are expensive and easy to miss.
+      - id: workflows
+        label: Workflows
+        adds: The team's own process runs the same way for every engineer, in every client.
+        costs: An adapter per client, and steps the engineers have to understand.
+      - id: model-gaps
+        label: Model gaps
+        adds: Weaker clients behave like the best one, such as writing lessons to the wiki.
+        costs: Structure that becomes a cage on strong models. Give each hook an expiry.
+      - id: runs-itself
+        label: Runs itself
+        adds: The least typing.
+        costs: Engineers become passengers, and nobody can predict what it will do.

@@ -303,23 +303,24 @@ least 24px, not the service's generic globe) and writes it to `public/logos/<id>
 Look at every new file before committing it; delete any that is wrong or unreadable at 20px and add
 its id to `content/data/logo-rejects.txt` so the next run skips it.
 
-### ```sorter — pick an item, see where it goes
+### ```slider — stepped sliders: what each notch adds and costs
 
-A fence that names a data file under `content/data/` renders uipack/article's `Sorter`: a radio
-list of items and a row of bins; picking an item marks its bin and shows its one-sentence reason.
-Native radios and CSS only (`:has()`, with every answer shown where it is unsupported), so it works
-with JavaScript off. It sits in the standard figure wrapper with the usual caption and `|` source.
+A fence that names a data file under `content/data/` renders uipack/article's `StepSlider`: one to
+three tracks, each a row of notches; choosing a notch shows what that level adds and costs, and one
+notch per track can be marked (`mark`, labelled by `markLabel`). Native radios and CSS only
+(`:has()`, with every step listed where it is unsupported), so it works with JavaScript off. It sits
+in the standard figure wrapper with the usual caption and `|` source.
 
 ````
-```sorter Pick a need to see where it belongs and why. | Source line.
-harness-sorter
+```slider Move each track to see what a notch adds and costs. | Source line.
+harness-levels
 ```
 ````
 
-The YAML holds `label`, optional `note` and `defaultItem`, `bins` (2–5, each `id`, `label`,
-optional `note`) and `items` (3–9, each `id`, `label`, `bin`, `why`). `scripts/render-charts.tsx`
-fails on an unknown field; uipack fails on an item naming no bin, duplicate ids or counts outside
-the limits. Every `why` restates the article; it is not a place for new claims.
+The YAML holds `label`, optional `note`, `markLabel`, `addsLabel`, `costsLabel`, and `tracks`
+(1–3, each `id`, `label`, optional `mark` and `defaultStep`, and `steps`, 3–7, each `id`, `label`,
+`adds`, `costs`). `scripts/render-charts.tsx` fails on an unknown field; uipack fails on bad ids,
+counts outside the limits or a `mark` naming no step. Every line restates the article.
 
 ### ```notes — clusters of the site's own articles
 

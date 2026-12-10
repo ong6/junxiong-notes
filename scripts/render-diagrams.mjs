@@ -350,7 +350,7 @@ async function renderVegaLite(input, mode, phone = false) {
 }
 
 /* ---------- walk ---------- */
-const FENCE = /^```(d2|vega-lite|uipack|span|stack|sorter|notes)(?:[ \t]+([^\n]*))?\n([\s\S]*?)^```/gm;
+const FENCE = /^```(d2|vega-lite|uipack|span|stack|slider|notes)(?:[ \t]+([^\n]*))?\n([\s\S]*?)^```/gm;
 const figureJobs = [];
 const chartJobs = [];
 const seen = new Set();
@@ -373,7 +373,7 @@ for (const file of files.filter((f) => f.endsWith(".md") && !f.startsWith("_")))
 			chartJobs.push({ id, kind: "notes", label: (meta ?? "").trim(), body });
 			continue;
 		}
-		if (lang === "span" || lang === "stack" || lang === "sorter") {
+		if (lang === "span" || lang === "stack" || lang === "slider") {
 			// The body names a data file under content/data/; scripts/render-charts.tsx
 			// renders it to responsive HTML (uipack/charts) after the walk. Always
 			// rendered, like uipack figures: the hash cannot see an edit to the YAML.
