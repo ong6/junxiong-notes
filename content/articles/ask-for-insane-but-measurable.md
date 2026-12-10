@@ -8,10 +8,19 @@ tags: [prompting, agents, coding-agents, claude-code]
 draft: false
 ---
 
-Stop telling coding agents to "improve it" or "reduce it". Give them an exact, ambitious number
-and say how it will be measured. "Speed this up 10x" gets far more out of an agent than
-"make it faster", and "cut 80% of the code with tests and performance unchanged" gets far more than
-"clean this up".
+```text
+Cut non-test lines of code by 80%, measured with cloc.
+Don't remove or weaken any tests. All of them must pass.
+Keep performance the same: benchmark before and after.
+Keep the public API the same.
+Report the before and after numbers.
+If you can't reach 80%, get as far as you can and tell me what blocked the rest.
+```
+
+That is what I would send instead of "clean this up". Stop telling coding agents to "improve it" or
+"reduce it": give them an exact, ambitious number and say how it will be measured. "Speed this up
+10x" gets far more out of an agent than "make it faster", and the prompt above gets far more than
+"cut some code".
 
 I noticed it from two asks that went very differently. When I tell an agent to speed something up
 10x, it builds a benchmark and goes after the number. When I tell it to make a repo lean or cut some
@@ -31,11 +40,7 @@ and called it "hand-written by design".
 
 The number doesn't have to be reachable. If I ask for 80% and the agent gets to 30%, that is still
 more than "cut some code" would have got me. What matters is fencing off everything else that can
-be measured, so the only way to move the number is the way I want:
-
-```text
-Cut non-test lines of code by 80%, measured with cloc. Don't remove or weaken any tests, and all of them must pass. Performance stays the same: benchmark before and after. The public API stays the same. Report the before and after numbers. If you can't reach 80%, get as far as you can and tell me what blocked the rest.
-```
+be measured, as the prompt at the top does, so the only way to move the number is the way I want.
 
 The same swap works for most vague asks:
 

@@ -394,6 +394,8 @@ footer .links { margin-left: -.55rem; gap: 0; }
 .empty-state p { color: var(--muted); }
 .prose, .dek, .agent-note, footer { overflow-wrap: anywhere; }
 .prose pre { white-space: pre; overflow-wrap: normal; }
+/* Plain-text fences hold prompts and prose to paste, so they wrap instead of scrolling. */
+.prose pre:has(> code.language-text) { white-space: pre-wrap; overflow-wrap: anywhere; }
 .toc a { display: flex; align-items: center; min-height: 44px; padding: .35rem 0; }
 .toc li { margin: 0; }
 .toc li.d3 { padding-left: 1rem; }
