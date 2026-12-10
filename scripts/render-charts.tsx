@@ -14,13 +14,13 @@ import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { parse } from "yaml";
 import { LayerStack, SpanChart, type LayerStackProps, type SpanChartProps, type SpanItem } from "uipack/charts";
-import { LayerHead, NoteCluster, type NoteCardProps } from "uipack/article";
+import { LayerHead, NoteCluster, Sorter, type NoteCardProps, type SorterProps } from "uipack/article";
 import { articleSlugs, readArticle, readingTime } from "../lib/articles.js";
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "content", "diagrams");
 const LOGOS = path.join(ROOT, "public", "logos");
-type Job = { id: string; kind: "span" | "stack"; name: string } | { id: string; kind: "notes"; label: string; body: string };
+type Job = { id: string; kind: "span" | "stack" | "sorter"; name: string } | { id: string; kind: "notes"; label: string; body: string };
 const jobs: Job[] = JSON.parse(process.argv[2] ?? "[]");
 
 type Obj = Record<string, unknown>;
@@ -271,6 +271,28 @@ function noteCluster(label: string, body: string): string {
   return renderToStaticMarkup(<NoteCluster label={label} notes={notes} wide={notes.length >= 3} />);
 }
 
+/* ---------- sorter ---------- */
+
+/** content/data/<name>.yaml for a ```sorter fence: a label, bins and items. uipack checks counts, ids and bins. */
+function sorterProps(name: string): SorterProps {
+  const file = `content/data/${name}.yaml`;
+  const data = only(file, "the file", load(file), ["label", "note", "bins", "items", "defaultItem"], ["label", "bins", "items"]);
+  kind(file, "label", data.label, "string");
+  kind(file, "note", data.note, "string");
+  kind(file, "defaultItem", data.defaultItem, "string");
+  const bins = list(file, "bins", data.bins).map((b, i) => {
+    const bin = only(file, `bins[${i}]`, b, ["id", "label", "note"], ["id", "label"]);
+    for (const k of ["id", "label", "note"]) kind(file, `bins[${i}].${k}`, bin[k], "string");
+    return bin as SorterProps["bins"][number];
+  });
+  const items = list(file, "items", data.items).map((it, i) => {
+    const item = only(file, `items[${i}]`, it, ["id", "label", "bin", "why"], ["id", "label", "bin", "why"]);
+    for (const k of ["id", "label", "bin", "why"]) kind(file, `items[${i}].${k}`, item[k], "string");
+    return item as SorterProps["items"][number];
+  });
+  return { id: name, label: data.label as string, note: data.note as string | undefined, defaultItem: data.defaultItem as string | undefined, bins, items };
+}
+
 /* ---------- render ---------- */
 
 function main() {
@@ -288,6 +310,7 @@ function main() {
       // headingLevel "none": the charts sit inside articles, so their group and zone
       // labels must not enter the page outline (they become role="group" labels).
       if (k === "span") html = renderToStaticMarkup(<SpanChart {...spanProps(name)} headingLevel="none" />);
+      else if (k === "sorter") html = renderToStaticMarkup(<Sorter {...sorterProps(name)} headingLevel="none" />);
       else {
         const { props, heads } = stackProps(name);
         html = renderToStaticMarkup(<LayerStack {...props} headingLevel="none" />);
@@ -301,7 +324,7 @@ function main() {
     writeFileSync(path.join(OUT, `${id}.html`), html + "\n");
     written++;
   }
-  console.log(`charts: ${written} file(s) from ${jobs.length} span/stack/notes fence(s)`);
+  console.log(`charts: ${written} file(s) from ${jobs.length} span/stack/sorter/notes fence(s)`);
 }
 
 try {

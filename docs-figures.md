@@ -303,6 +303,24 @@ least 24px, not the service's generic globe) and writes it to `public/logos/<id>
 Look at every new file before committing it; delete any that is wrong or unreadable at 20px and add
 its id to `content/data/logo-rejects.txt` so the next run skips it.
 
+### ```sorter — pick an item, see where it goes
+
+A fence that names a data file under `content/data/` renders uipack/article's `Sorter`: a radio
+list of items and a row of bins; picking an item marks its bin and shows its one-sentence reason.
+Native radios and CSS only (`:has()`, with every answer shown where it is unsupported), so it works
+with JavaScript off. It sits in the standard figure wrapper with the usual caption and `|` source.
+
+````
+```sorter Pick a need to see where it belongs and why. | Source line.
+harness-sorter
+```
+````
+
+The YAML holds `label`, optional `note` and `defaultItem`, `bins` (2–5, each `id`, `label`,
+optional `note`) and `items` (3–9, each `id`, `label`, `bin`, `why`). `scripts/render-charts.tsx`
+fails on an unknown field; uipack fails on an item naming no bin, duplicate ids or counts outside
+the limits. Every `why` restates the article; it is not a place for new claims.
+
 ### ```notes — clusters of the site's own articles
 
 A fence that lists the site's own articles renders as a cluster of link cards (uipack/article
