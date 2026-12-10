@@ -175,15 +175,6 @@ export default async function Article({ params }) {
 				) : null}
 
 				<ArticleContent html={html} />
-
-				<p className="updated">
-					{!fmt(meta.date)
-						? ""
-						: meta.updated && meta.updated !== meta.date
-							? `Published ${fmt(meta.date)}, last revised ${fmt(meta.updated)}.`
-							: `Published ${fmt(meta.date)}.`}{" "}
-					Revised in place rather than reposted — the date above is the one that matters.
-				</p>
 			</article>
 
 			{related.length ? (

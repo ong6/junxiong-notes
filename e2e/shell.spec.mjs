@@ -142,7 +142,7 @@ test.describe("one type spec, four line heights, one corner rule", () => {
 		"site title": ".site-title", tagline: ".masthead-tagline", navigation: ".masthead nav a", "page title": "main article h1", dek: ".dek",
 		meta: "article header .meta", "body text": ".prose > p", "section heading": ".prose h2", "list title": ".post-list :is(h2, h3)",
 		"list description": ".post-list p", taxonomy: ".post-taxonomy a", caption: ".fig figcaption", "table cell": ".prose td", "contents link": ".toc a",
-		"agent note": ".agent-note", footer: "footer", "revision line": ".updated",
+		"agent note": ".agent-note", footer: "footer",
 	};
 	const readRoles = (roles) => {
 		const out = {};
@@ -361,7 +361,7 @@ test.describe("phones: 44px targets, no sideways scroll, charts that can be read
 			const found = await page.evaluate(() => {
 				const small = [];
 				// Links inside a sentence are text, not standalone controls; uipack's charts own their controls.
-				const inSentence = "p, li, td, th, figcaption, .agent-note, .updated, .dek, footer > div:not(.links), [class*='uipack-']";
+				const inSentence = "p, li, td, th, figcaption, .agent-note, .dek, footer > div:not(.links), [class*='uipack-']";
 				for (const el of document.querySelectorAll("a, button, summary")) {
 					const b = el.getBoundingClientRect();
 					if (!b.width || el.closest(inSentence) || el.classList.contains("skip-link")) continue;

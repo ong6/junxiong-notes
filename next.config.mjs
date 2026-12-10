@@ -31,6 +31,10 @@ const nextConfig = {
 	// uipack re-pin needs no cache-version hook (webpack's cache did).
 	// AGENTS.md is hand-written; stop `next dev` adding its managed block.
 	agentRules: false,
+	async redirects() {
+		// Renamed slugs keep their old URLs working.
+		return [{ source: "/ask-for-10x-with-a-ruler", destination: "/ask-for-insane-but-measurable", permanent: true }];
+	},
 	async headers() {
 		return [
 			// First, so the per-path rules below win if they ever set the same key
