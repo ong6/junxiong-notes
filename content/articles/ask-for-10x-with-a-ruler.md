@@ -5,7 +5,7 @@ date: 2026-12-10
 updated: 2026-12-10
 category: AI systems
 tags: [prompting, agents, coding-agents, claude-code]
-draft: true
+draft: false
 ---
 
 When I tell a coding agent to speed something up 10x, it builds a benchmark and goes after the
