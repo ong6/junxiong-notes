@@ -12,7 +12,7 @@ If you are building an outer harness for a team, I'd put most of the effort into
 
 Claude Code, Codex and the other clients are harnesses already: the loop, the tools and the permissions around the model. The outer harness is what a team builds on top "specifically for our use case and system", in Birgitta Böckeler's phrase ([martinfowler.com](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)): the instructions, skills, hooks and scripts the client doesn't ship with. It comes in two kinds, knowledge and logic, and they age differently.
 
-```uipack The engineer steers through every layer. Knowledge is the layer every client reads; logic splits into coordination, which keeps, and model gaps, which should expire. Layer heights are not to scale.
+```uipack The outer harness sits between the engineer and each engineer's client. Knowledge is the layer every client reads; logic splits into coordination, which keeps, and model gaps, which should expire. Layer heights are not to scale.
 team-harness-layers
 ```
 
@@ -34,9 +34,9 @@ The first is coordination. Some facts live between people, so no single agent se
 
 The second is covering for the model, and that kind should come with an expiry date. Anthropic's harness team puts it plainly: "every component in a harness encodes an assumption about what the model can't do on its own", and those assumptions "can quickly go stale as models improve" ([Anthropic](https://www.anthropic.com/research/harness-design-long-running-apps)). My own example is the team wiki. Claude usually adds what it learned without being asked. The other agents don't unless they are told, so we have hooks and gates that tell them.
 
-How much of this second kind you need depends on the weakest model your team runs. Microsoft's Freehand harness gives the model a prompt of about 200 words and a single bash tool. On frontier models it beat each model's own harness by 5.1 points on average; on lower-tier models, GPT-6 Sol and DeepSeek V4.1 Flash among them, the first-party harness won by 5.1 to 6.7 points ([Freehand](https://microsoft.github.io/FreeHand/)). The paper calls the same presets a crutch for weaker models and a cage for strong ones. A team whose company models sit in that lower tier, and whose engineers mix clients, has to build for the slowest ship in the convoy, and should plan to take some of that structure out when the models catch up.
+How much of this second kind you need depends on the weakest model your team runs. Microsoft's Freehand harness gives the model a prompt of about 200 words and a single bash tool. On Terminal-Bench 4 it beat the first-party harness on all three frontier models, by 2.5 to 7.6 points. On the three lower-tier models, GPT-6 Sol and DeepSeek V4.1 Flash among them, the first-party harness won by 5.1 to 6.7 points ([Freehand](https://microsoft.github.io/FreeHand/)). The paper calls the same presets a crutch for weaker models and a cage for strong ones. A team whose company models sit in that lower tier, and whose engineers mix clients, has to build for the slowest ship in the convoy, and should plan to take some of that structure out when the models catch up.
 
-```sorter Pick a need to see where it belongs and why. | The seven needs and their reasons come from the sections above.
+```sorter Pick a need to see where it belongs and why. | The needs and reasons restate this article.
 harness-sorter
 ```
 

@@ -35,7 +35,7 @@ items:
   - id: changed
     label: Requirements changed after the API was agreed
     bin: coordination
-    why: A gate keeps the release blocked until the spec matches what is about to ship.
+    why: No single session sees that the spec moved. A gate holds the release until the spec matches what is about to ship.
   - id: wiki
     label: The agent only updates the wiki when told
     bin: model-gap
